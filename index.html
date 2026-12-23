@@ -338,7 +338,6 @@ section{padding:110px 0}.section-head{display:grid;grid-template-columns:1fr .7f
 <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="opportunity">Enquiry type</label><select id="opportunity" name="opportunity" required><option value="">Choose one</option><option>Academic enquiry</option><option>Research</option><option>Lecturing or academic support</option><option>Laboratory</option><option>Extension or industry</option><option>Animal Science opportunity</option><option>Professional networking</option></select></div>
 <div class="field"><label for="message">Message</label><textarea id="message" name="message" required placeholder="How can I help?"></textarea></div>
-<div class="h-captcha" data-captcha="true" aria-label="Security verification"></div>
 <button class="btn btn-primary" id="submit-enquiry" type="submit">Send enquiry →</button>
 <p class="form-note">Your message is submitted here and delivered directly to my email. You will remain on this website.</p>
 </form>
@@ -372,12 +371,6 @@ search?.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();
 document.querySelectorAll('.track-download').forEach(link=>link.addEventListener('click',()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'download',file:link.getAttribute('href')})}));
 const WEB3FORMS_ENDPOINT='https://api.web3forms.com/submit';
 async function sendToWeb3Forms(form, statusEl, button, defaultLabel, successText){
-  const captchaResponse=form.querySelector('textarea[name="h-captcha-response"]');
-  if(!captchaResponse||!captchaResponse.value){
-    statusEl.textContent='Please complete the hCaptcha security check before submitting.';
-    statusEl.classList.add('show','error');
-    return false;
-  }
   statusEl.classList.remove('show','error');
   statusEl.textContent='Sending your message…';
   statusEl.classList.add('show');
@@ -426,7 +419,6 @@ document.getElementById('year').textContent=Math.max(2027,new Date().getFullYear
 <dialog id="cv-dlg"><form id="cv-form">
 <input type="hidden" name="access_key" value="a2fafc4a-7760-48e7-b7d5-3c66d2d34ad8"><input type="hidden" name="from_name" value="Njabulo Mdaki Portfolio"><input type="hidden" name="subject" value="Portfolio document request"><input type="checkbox" name="botcheck" style="display:none"><h3 id="cv-title">Request a document</h3><p id="cv-note"></p><input type="hidden" name="doc"><div id="cv-opp" hidden><select name="opportunity" aria-label="Type of opportunity"><option value="">Choose the opportunity</option><optgroup label="Training and placements"><option>Work-Integrated Learning (WIL)</option><option>Internship</option><option>Graduate or trainee programme</option><option>Vacation work</option><option>Job shadowing or farm visit</option></optgroup><optgroup label="Livestock production"><option>Beef cattle</option><option>Dairy</option><option>Pig production</option><option>Poultry (broilers)</option><option>Poultry (layers)</option><option>Sheep and goats</option><option>Farm management or general farm work</option></optgroup><optgroup label="Specialist areas"><option>Animal nutrition and feed industry</option><option>Animal health and welfare</option><option>Reproduction, AI and breeding</option><option>Genetics and genetic improvement</option><option>Laboratory work</option><option>Pastures, forages and crops</option></optgroup><optgroup label="Academic and industry"><option>Research project or assistant</option><option>Postgraduate study or bursary</option><option>Tutoring, lecturing or academic support</option><option>Agricultural extension</option><option>Sales or technical advisory</option><option>Data capture and computer work</option><option>Part-time or casual work</option><option>Permanent or contract position</option></optgroup><optgroup label="Something else"><option>Other</option></optgroup></select><input name="other" placeholder="Please specify the opportunity" aria-label="Specify the opportunity" maxlength="200" hidden></div>
 <input name="name" placeholder="Your name" aria-label="Your name" required maxlength="80"><input name="email" type="email" placeholder="Your email" aria-label="Your email" required><input name="org" placeholder="Organisation" aria-label="Organisation"><textarea name="reason" placeholder="Why are you requesting it?" aria-label="Reason"></textarea><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-999em">
-<div class="h-captcha" data-captcha="true" aria-label="Security verification"></div>
 <p id="cv-msg" role="status"></p><button class="btn btn-primary">Send request</button> <button type="button" id="cv-close">Close</button></form></dialog>
 <script>
 (()=>{
@@ -481,6 +473,5 @@ form.addEventListener('submit',async event=>{
 });
 })();
 </script>
-<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
