@@ -1,9 +1,0 @@
-/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-JVTxKzTmniIdaaC4/NfchwoJpIWQOJqDgwOm0y/L7w8=' 'sha256-JUgYrf1YucF8YG0Ghao4cce7o/nnyPT8LfxHib6vsFc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests; frame-ancestors 'none'
-  X-Frame-Options: DENY
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Strict-Transport-Security: max-age=31536000
-  X-Permitted-Cross-Domain-Policies: none
-  X-DNS-Prefetch-Control: off
