@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin.html
-Disallow: /private/
-Disallow: /.github/
-Sitemap: https://njabulomdaki.co.za/sitemap.xml
